@@ -1,0 +1,4 @@
+*.npy
+*.bag
+__pycache__/
+*.pyc

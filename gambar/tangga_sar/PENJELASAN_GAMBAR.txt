@@ -1,0 +1,37 @@
+PENJELASAN GAMBAR (tangga SAR, robot JetHexa, depth 640x480)
+Gambar 01-08 dan 12 dibuat dari frame nyata robot (rekaman sesi 1, dipakai sebagai contoh alur). Gambar 09-11 dan 13 dari data sesi 3.
+Frame rekaman sesi 3 belum diambil; ganti gambar 01-08 jika sudah ada.
+
+ALUR PROGRAM
+01_depth_tangga.png            Citra depth mentah (jarak per piksel). Biru tua = tanpa data. Tahap 1.
+02_roi_tangga.png              Depth + kotak ROI (kolom tengah 38-62%, naik dari bawah). Tahap 2.
+03_pointcloud_roi.png          Point cloud 3D di dalam ROI (inlier hijau, outlier merah). Tahap 3.
+04_bidang_ransac_tangga.png    Tampak samping bidang hasil RANSAC dan sudut MENTAH (27,34 deg). Tahap 4.
+05_inlier_outlier_pada_citra   Letak inlier/outlier pada citra. Outlier = titik latar di tepi atas ROI.
+06_kalibrasi_lantai_depth_roi  Kalibrasi: depth lantai kosong + ROI.
+07_kalibrasi_lantai_bidang     Kalibrasi: bidang lantai, sudut mentah lantai (-2,04 deg) -> dipakai sebagai theta0.
+08_mentah_vs_koreksi           Penjelasan visual MENTAH vs KOREKSI (lihat di bawah).
+12_rviz_robot_tangkapan_layar  Tampilan RViz live di robot (bidang hijau pada tangga).
+
+HASIL
+09_hasil_10_ulangan            10 ulangan sesi 3 terhadap acuan 29,9 deg (rentang 29,4-30,1).
+10_sudut_per_frame             Sudut tiap frame (110 frame) termasuk cek-balik; menunjukkan kestabilan.
+11_FINAL_hasil_jurnal          Gambar hasil utama untuk jurnal: (a) 10 ulangan, (b) sesi 1 vs sesi 3 mentah vs terkoreksi.
+13_diagnostik_tiga_sesi        Diagnostik: sesi 1, 2 (parsial), 3. Untuk pemahaman/lampiran, bukan hasil utama.
+
+MENTAH vs KOREKSI
+ Mentah    = sudut bidang RANSAC apa adanya dari kamera: theta_mentah = atan2(-nz, -ny).
+ Koreksi   = theta = theta_mentah - theta0. theta0 adalah sudut mentah LANTAI DATAR saat kalibrasi (kamera/robot tidak
+             persis horizontal, jadi lantai datar pun terbaca miring, mis. -1,59 deg). Mengurangi theta0 "meluruskan" kamera
+             sehingga lantai = 0 deg dan sudut tangga menjadi sudut terhadap bidang datar.
+ Contoh nyata: lantai mentah -2,04 deg; tangga mentah 27,34 deg; theta0 = -1,59 deg -> tangga terkoreksi 28,93 deg.
+ Nilai yang dilaporkan sebagai hasil = sudut KOREKSI. Sudut mentah hanya tahap antara.
+
+FUNGSI GAMBAR TIGA SESI (13)
+ Menunjukkan bahwa posisi kamera berubah antar sesi sehingga sudut mentah berubah (sesi 1: 27,48 deg vs sesi 3: 29,33 deg),
+ tetapi setelah koreksi theta0 kedua sesi hampir sama (29,07 vs 29,29 deg; selisih 0,22). Jadi gambar ini membuktikan koreksi
+ offset bekerja. Sesi 2 (parsial, dibaca dari log layar) tampak tidak selaras dan tidak dipakai sebagai hasil.
+
+CATATAN JUJUR
+ Satu tangga/satu rentang sudut; ulangan = pengukuran berulang; bias sesi 3 = -0,61 deg terhadap 29,9; H/D/L dan
+ ketidakpastian alat acuan belum tercatat.

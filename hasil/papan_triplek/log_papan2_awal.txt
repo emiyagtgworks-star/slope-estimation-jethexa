@@ -1,0 +1,35 @@
+/usr/local/lib/python3.6/dist-packages/numpy/lib/nanfunctions.py:1114: RuntimeWarning: All-NaN slice encountered
+  overwrite_input=overwrite_input)
+[INFO] [1662435144.076756]: menunggu depth di /camera/depth/image_raw ...
+[INFO] [1662435144.221131]: ukuran depth (480, 640), encoding 16UC1
+[INFO] [1662435144.571932]: kalibrasi 1/30  mentah -4.56
+[INFO] [1662435144.719961]: kalibrasi 2/30  mentah -4.64
+[INFO] [1662435144.956239]: kalibrasi 3/30  mentah -4.59
+[INFO] [1662435145.150346]: kalibrasi 4/30  mentah -4.45
+[INFO] [1662435145.364490]: kalibrasi 5/30  mentah -4.76
+[INFO] [1662435145.630152]: kalibrasi 6/30  mentah -4.59
+[INFO] [1662435145.861491]: kalibrasi 7/30  mentah -4.45
+[INFO] [1662435146.030191]: kalibrasi 8/30  mentah -4.39
+[INFO] [1662435146.248511]: kalibrasi 9/30  mentah -4.55
+[INFO] [1662435146.619964]: kalibrasi 10/30  mentah -4.32
+[INFO] [1662435146.785134]: kalibrasi 11/30  mentah -4.47
+[INFO] [1662435147.030996]: kalibrasi 12/30  mentah -4.66
+[INFO] [1662435147.227917]: kalibrasi 13/30  mentah -4.47
+[INFO] [1662435147.451795]: kalibrasi 14/30  mentah -4.53
+[INFO] [1662435147.660697]: kalibrasi 15/30  mentah -4.71
+[INFO] [1662435147.847471]: kalibrasi 16/30  mentah -4.58
+[INFO] [1662435148.135097]: kalibrasi 17/30  mentah -4.66
+[INFO] [1662435148.328984]: kalibrasi 18/30  mentah -4.59
+[INFO] [1662435148.527006]: kalibrasi 19/30  mentah -4.25
+[INFO] [1662435148.785419]: kalibrasi 20/30  mentah -4.53
+[INFO] [1662435148.942722]: kalibrasi 21/30  mentah -4.53
+[INFO] [1662435149.152784]: kalibrasi 22/30  mentah -4.85
+[INFO] [1662435149.435105]: kalibrasi 23/30  mentah -4.48
+[INFO] [1662435149.608037]: kalibrasi 24/30  mentah -4.61
+[INFO] [1662435149.872467]: kalibrasi 25/30  mentah -4.70
+[INFO] [1662435150.038573]: kalibrasi 26/30  mentah -4.59
+[INFO] [1662435150.282235]: kalibrasi 27/30  mentah -4.63
+[INFO] [1662435150.517189]: kalibrasi 28/30  mentah -4.72
+[INFO] [1662435150.697123]: kalibrasi 29/30  mentah -4.68
+[INFO] [1662435150.945065]: kalibrasi 30/30  mentah -4.45
+[INFO] [1662435150.955430]: OFFSET = -4.567 deg (SD 0.128, n=30) -> disimpan di hasil/offset_papan2_awal.txt
