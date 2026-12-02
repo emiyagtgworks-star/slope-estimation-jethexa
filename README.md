@@ -2,7 +2,7 @@
 
 Capstone RET701, Politeknik Negeri Batam. Ruang lingkup: **vision** (estimasi sudut). Gerak/gait bukan bagian repo ini.
 
-Kamera depth Orbbec DaBai DCW → ROI → point cloud → bidang RANSAC → sudut θ, dijalankan sebagai node ROS (Melodic) di Jetson Nano pada robot Hiwonder JetHexa.
+Kamera depth Orbbec DaBai DCW → ROI → point cloud → bidang RANSAC → sudut θ, dijalankan sebagai node ROS (Melodic) di robot Hiwonder JetHexa.
 
 ## Alur per frame
 depth (uint16, mm) → ROI (kolom tengah 38–62%, naik dari bawah) → titik 3D (0,3–3,0 m) → RANSAC (ambang 0,01 m, 3 titik, 1000 iterasi) → `θ_raw = atan2(−nz, −ny)` → `θ = θ_raw − θ0` (θ0 = sudut mentah lantai kosong, 30 frame) → rata-rata 3 frame valid → `/slope/angle`.
